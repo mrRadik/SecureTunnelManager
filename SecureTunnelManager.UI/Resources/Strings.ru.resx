@@ -209,6 +209,7 @@
   <data name="Menu.Stop" xml:space="preserve"><value>Остановить</value></data>
   <data name="Menu.Restart" xml:space="preserve"><value>Перезапустить</value></data>
   <data name="Menu.OpenTerminal" xml:space="preserve"><value>Открыть терминал</value></data>
+  <data name="Menu.OpenInBrowser" xml:space="preserve"><value>Открыть в браузере</value></data>
   <data name="Menu.Edit" xml:space="preserve"><value>Изменить</value></data>
   <data name="Menu.Delete" xml:space="preserve"><value>Удалить</value></data>
   <data name="Tunnel.Test" xml:space="preserve"><value>Проверить туннель</value></data>

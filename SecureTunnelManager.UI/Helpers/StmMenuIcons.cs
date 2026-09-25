@@ -21,6 +21,8 @@ internal static class StmMenuIcons
 
     public static TextBlock Terminal() => Glyph("\uE756", Brush("StmTextSecondaryBrush"));
 
+    public static TextBlock Browser() => Glyph("\uE774", Brush("StmTextSecondaryBrush"));
+
     public static TextBlock Connect() => Start();
 
     public static TextBlock Disconnect() => Stop();

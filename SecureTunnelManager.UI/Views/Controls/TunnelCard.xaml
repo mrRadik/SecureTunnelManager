@@ -14,6 +14,7 @@
                 <MenuItem Tag="Restart" Click="OnRestartClick"/>
                 <Separator Style="{StaticResource StmMenuSeparator}"/>
                 <MenuItem Tag="OpenTerminal" Click="OnOpenTerminalClick"/>
+                <MenuItem Tag="OpenInBrowser" Click="OnOpenInBrowserClick"/>
                 <Separator Style="{StaticResource StmMenuSeparator}"/>
                 <MenuItem Tag="Duplicate" Click="OnDuplicateClick"/>
                 <MenuItem Tag="MoveToGroup" Click="OnMoveToGroupClick"/>

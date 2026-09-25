@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Extensions.DependencyInjection;
+using SecureTunnelManager.Core.Models;
 using SecureTunnelManager.UI.Helpers;
 using SecureTunnelManager.UI.Services;
 using SecureTunnelManager.UI.ViewModels;
@@ -32,11 +34,18 @@ public partial class TunnelCard : System.Windows.Controls.UserControl
                 "Stop" => Localization.Get("Menu.Stop"),
                 "Restart" => Localization.Get("Menu.Restart"),
                 "OpenTerminal" => Localization.Get("Menu.OpenTerminal"),
+                "OpenInBrowser" => Localization.Get("Menu.OpenInBrowser"),
                 "Duplicate" => Localization.Get("Menu.Duplicate"),
                 "MoveToGroup" => Localization.Get("Tunnels.Group.MoveTitle"),
                 "Edit" => Localization.Get("Menu.Edit"),
                 "Delete" => Localization.Get("Menu.Delete"),
                 _ => item.Tag?.ToString() ?? string.Empty
+            };
+
+            item.IsEnabled = item.Tag switch
+            {
+                "OpenInBrowser" => Row is { Status: TunnelStatus.Connected, LocalPort: >= 1 and <= 65535 },
+                _ => true
             };
 
             item.Icon = item.Tag switch
@@ -45,6 +54,7 @@ public partial class TunnelCard : System.Windows.Controls.UserControl
                 "Stop" => StmMenuIcons.Stop(),
                 "Restart" => StmMenuIcons.Restart(),
                 "OpenTerminal" => StmMenuIcons.Terminal(),
+                "OpenInBrowser" => StmMenuIcons.Browser(),
                 "Duplicate" => StmMenuIcons.Duplicate(),
                 "MoveToGroup" => StmMenuIcons.MoveToGroup(),
                 "Edit" => StmMenuIcons.Edit(),
@@ -86,6 +96,14 @@ public partial class TunnelCard : System.Windows.Controls.UserControl
     {
         if (Row is null || MainVm is null) return;
         await MainVm.OpenTunnelTerminalCommand.ExecuteAsync(Row);
+    }
+
+    private void OnOpenInBrowserClick(object sender, RoutedEventArgs e)
+    {
+        if (Row is not { Status: TunnelStatus.Connected, LocalPort: >= 1 and <= 65535 })
+            return;
+
+        Process.Start(new ProcessStartInfo($"http://localhost:{Row.LocalPort}") { UseShellExecute = true });
     }
 
     private async void OnDuplicateClick(object sender, RoutedEventArgs e)

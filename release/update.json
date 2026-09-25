@@ -1,6 +1,6 @@
 {
-    "version":  "2.1.0",
-    "url":  "https://github.com/mrRadik/SecureTunnelManager/releases/download/v2.1.0/SecureTunnelManager-Setup-2.1.0.msi",
-    "sha256":  "f1902494d4957725b5b5c899af893b58185a576a7722099c99dfa5520ca2ee2b",
-    "releaseNotes":  "Secure Tunnel Manager 2.1.0\r\n\r\n═══════════════════════════════════════\r\nНОВОЕ\r\n═══════════════════════════════════════\r\n\r\n• Срок действия пароля jump host — автоматически определяется при первом подключении (Windows, net user)\r\n• Дата истечения отображается в разделе Jump Hosts (формат YYYY-MM-DD)\r\n• Уведомление за 14 дней до истечения пароля jump host"
+    "version":  "2.2.0",
+    "url":  "https://github.com/mrRadik/SecureTunnelManager/releases/download/v2.2.0/SecureTunnelManager-Setup-2.2.0.msi",
+    "sha256":  "dc99901cf69a021755d6cca69336e279ea7ff66f77c5a97472476e91f6c04ca7",
+    "releaseNotes":  "Secure Tunnel Manager 2.2.0\r\n\r\n\r\n═══════════════════════════════════════\r\nНОВОЕ\r\n═══════════════════════════════════════\r\n\r\n• Контекстное меню туннеля — «Открыть в браузере» (localhost и локальный порт), доступно при активном подключении\r\n• В трее больше нет всплывающих уведомлений Windows — только колокольчик и панель уведомлений в приложении"
 }

@@ -282,13 +282,7 @@ public partial class NotificationCenterViewModel : ObservableObject
         var message = item.Message;
 
         if (!CanShowInAppToast())
-        {
-            _serviceProvider.GetService<TrayIconService>()?.ShowBalloon(
-                _localization.Get("App.Title"),
-                message,
-                notification.Severity);
             return;
-        }
 
         _toastItem = item;
         ToastMessage = message;
@@ -308,12 +302,7 @@ public partial class NotificationCenterViewModel : ObservableObject
     private static bool CanShowInAppToast()
     {
         var mainWindow = System.Windows.Application.Current?.MainWindow;
-        return mainWindow is
-        {
-            IsVisible: true,
-            IsActive: true,
-            WindowState: not System.Windows.WindowState.Minimized
-        };
+        return mainWindow is { IsVisible: true, WindowState: not System.Windows.WindowState.Minimized };
     }
 
     private void OnToastHideTick(object? sender, EventArgs e) => HideToast();

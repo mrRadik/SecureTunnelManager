@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SecureTunnelManager.Core;
 using SecureTunnelManager.Core.Models;
 using SecureTunnelManager.Core.ServiceIcons;
 using SecureTunnelManager.Core.Services;
@@ -61,6 +62,7 @@ public partial class RdpEditorViewModel : ObservableObject
     [ObservableProperty] private string _description = string.Empty;
     [ObservableProperty] private string _iconKey = ServiceIconCatalog.DefaultRdpKey;
     [ObservableProperty] private string _groupName = string.Empty;
+    [ObservableProperty] private string _tagsText = string.Empty;
 
     public ObservableCollection<string> ExistingGroups { get; } = new();
 
@@ -129,6 +131,7 @@ public partial class RdpEditorViewModel : ObservableObject
             Description = string.Empty;
             IconKey = ServiceIconCatalog.DefaultRdpKey;
             GroupName = string.Empty;
+            TagsText = string.Empty;
             UseJumpHost = true;
             RdpHost = string.Empty;
             RdpPort = 3389;
@@ -147,6 +150,7 @@ public partial class RdpEditorViewModel : ObservableObject
             Description = target.Description;
             IconKey = string.IsNullOrWhiteSpace(target.IconKey) ? ServiceIconCatalog.DefaultRdpKey : target.IconKey;
             GroupName = target.GroupName ?? string.Empty;
+            TagsText = ResourceTagPalette.FormatInput(target.Tags);
             RdpHost = target.RdpHost;
             RdpPort = target.RdpPort;
             LocalPort = target.LocalPort;
@@ -351,6 +355,7 @@ public partial class RdpEditorViewModel : ObservableObject
                 Description = Description.Trim(),
                 IconKey = string.IsNullOrWhiteSpace(IconKey) ? ServiceIconCatalog.DefaultRdpKey : IconKey.Trim(),
                 GroupName = string.IsNullOrWhiteSpace(GroupName) ? null : GroupName.Trim(),
+                Tags = ResourceTagPalette.ParseInput(TagsText),
                 JumpHosts = jumpModels,
                 RdpHost = RdpHost.Trim(),
                 RdpPort = RdpPort,

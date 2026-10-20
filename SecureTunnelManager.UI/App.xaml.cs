@@ -2,6 +2,7 @@
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using SecureTunnelManager.Core;
 using SecureTunnelManager.Core.Services;
 using SecureTunnelManager.Data;
 using SecureTunnelManager.Infrastructure;
@@ -35,6 +36,10 @@ public partial class App : System.Windows.Application
         }
 
         base.OnStartup(e);
+
+#if DEBUG
+        System.Diagnostics.Debug.Assert(ResourceTagPalette.SelfCheck());
+#endif
 
         var appData = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

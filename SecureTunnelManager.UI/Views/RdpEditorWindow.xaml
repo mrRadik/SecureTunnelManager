@@ -43,8 +43,8 @@
 
         <Style x:Key="StmWizardPrimaryButton" TargetType="Button" BasedOn="{StaticResource StmPrimaryButton}">
             <Setter Property="MinWidth" Value="88"/>
-            <Setter Property="MinHeight" Value="36"/>
-            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="14,4"/>
             <Setter Property="FontSize" Value="13"/>
         </Style>
 
@@ -126,17 +126,18 @@
                                      AcceptsReturn="True"
                                      TextWrapping="Wrap"
                                      VerticalContentAlignment="Top"
-                                     Padding="10,8">
+                                     VerticalScrollBarVisibility="Auto"
+                                     Padding="10,6">
                                 <TextBox.Style>
                                     <Style TargetType="TextBox" BasedOn="{StaticResource StmInput}">
-                                        <Setter Property="Height" Value="NaN"/>
-                                        <Setter Property="MinHeight" Value="88"/>
-                                        <Setter Property="MaxHeight" Value="100"/>
+                                        <Setter Property="Height" Value="52"/>
+                                        <Setter Property="MinHeight" Value="52"/>
+                                        <Setter Property="MaxHeight" Value="52"/>
                                     </Style>
                                 </TextBox.Style>
                             </TextBox>
                             <TextBlock Text="{loc:Loc Editor.DescriptionPlaceholder}"
-                                       Margin="12,8,12,0"
+                                       Margin="12,6,12,0"
                                        VerticalAlignment="Top">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource StmWizardPlaceholder}">
@@ -164,7 +165,28 @@
                                   Style="{DynamicResource StmComboBox}"
                                   IsEditable="True"
                                   FontSize="13"
-                                  MinHeight="40"/>
+                                  MinHeight="40"
+                                  Margin="0,0,0,20"/>
+
+                        <TextBlock Text="{loc:Loc Editor.TagsOptional}" Style="{DynamicResource StmWizardFieldLabel}"/>
+                        <TextBlock Text="{loc:Loc Editor.TagsHint}" Style="{DynamicResource StmWizardHint}"/>
+                        <Grid Margin="0,0,0,0">
+                            <TextBox Text="{Binding TagsText, UpdateSourceTrigger=PropertyChanged}" Style="{DynamicResource StmInput}"/>
+                            <TextBlock Text="{loc:Loc Editor.TagsPlaceholder}"
+                                       Margin="12,0,12,4"
+                                       VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource StmWizardPlaceholder}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding TagsText}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
                     </StackPanel>
 
                     <!-- Step 2: Jump Host -->
@@ -303,13 +325,13 @@
             </StackPanel>
         </Grid>
 
-        <Grid Grid.Row="3" Margin="28,20,28,22">
+        <Grid Grid.Row="3" Margin="28,8,28,14">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" Style="{DynamicResource StmWizardDivider}" Margin="0,0,0,16"/>
+            <Border Grid.Row="0" Style="{DynamicResource StmWizardDivider}" Margin="0,0,0,10"/>
 
             <Grid Grid.Row="1">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
@@ -342,10 +364,10 @@
                     <Button Content="{loc:Loc Common.Save}"
                             Click="OnSaveClick"
                             Style="{DynamicResource StmSuccessButton}"
-                            MinHeight="36"
-                            MinWidth="96"
+                            MinHeight="32"
+                            MinWidth="88"
                             FontSize="13"
-                            Padding="16,6"
+                            Padding="14,4"
                             Visibility="{Binding IsLastStep, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                 </StackPanel>
             </Grid>

@@ -61,6 +61,7 @@ public partial class RdpViewModel : ObservableObject
     public ObservableCollection<FilterSegmentItem> RdpFilterSegments { get; private set; } = new();
     public ObservableCollection<FilterSegmentItem> ViewModeSegments { get; private set; } = new();
     public ObservableCollection<ConnectionGroupFilterItem> GroupFilterOptions { get; } = new();
+    public ObservableCollection<TagFilterItemViewModel> TagFilters { get; } = new();
 
     [ObservableProperty] private string _searchText = string.Empty;
     [ObservableProperty] private bool _isBusy;
@@ -71,6 +72,7 @@ public partial class RdpViewModel : ObservableObject
 
     public bool IsGridView => ViewMode == RdpViewMode.Grid;
     public bool ShowGroupFilter => GroupFilterOptions.Count > 1;
+    public bool ShowTagFilters => TagFilters.Count > 0;
 
     public int TotalCount => Computers.Count;
     public int ConnectedCount => Computers.Count(c => c.Status is RdpSessionStatus.Connected or RdpSessionStatus.Connecting);
@@ -109,6 +111,7 @@ public partial class RdpViewModel : ObservableObject
             }
 
             RefreshGroupFilterOptions();
+            RefreshTagFilterOptions();
             ApplyFilter();
             RefreshStatistics();
         }
@@ -119,21 +122,27 @@ public partial class RdpViewModel : ObservableObject
         }
     }
 
-    private RdpTargetRowViewModel CreateRow(RdpTarget target) => new(_localization)
+    private RdpTargetRowViewModel CreateRow(RdpTarget target)
     {
-        TargetId = target.Id,
-        Name = target.Name,
-        Description = target.Description,
-        GroupName = target.GroupName,
-        IconKey = target.IconKey,
-        RdpHostDisplay = $"{target.RdpHost}:{target.RdpPort}",
-        RdpHost = target.RdpHost,
-        RdpPort = target.RdpPort
-    };
+        var row = new RdpTargetRowViewModel(_localization)
+        {
+            TargetId = target.Id,
+            Name = target.Name,
+            Description = target.Description,
+            GroupName = target.GroupName,
+            IconKey = target.IconKey,
+            RdpHostDisplay = $"{target.RdpHost}:{target.RdpPort}",
+            RdpHost = target.RdpHost,
+            RdpPort = target.RdpPort
+        };
+        row.SetTags(target.Tags);
+        return row;
+    }
 
     partial void OnViewModeChanged(RdpViewMode value)
     {
         OnPropertyChanged(nameof(IsGridView));
+        OnPropertyChanged(nameof(ShowTagFilters));
     }
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
@@ -163,12 +172,16 @@ public partial class RdpViewModel : ObservableObject
             if (!MatchesGroupFilter(computer))
                 return false;
 
+            if (!MatchesTagFilter(computer))
+                return false;
+
             return string.IsNullOrEmpty(query)
                 || computer.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
                 || computer.RdpHostDisplay.Contains(query, StringComparison.OrdinalIgnoreCase)
                 || computer.Description.Contains(query, StringComparison.OrdinalIgnoreCase)
                 || (!string.IsNullOrWhiteSpace(computer.GroupName)
-                    && computer.GroupName.Contains(query, StringComparison.OrdinalIgnoreCase));
+                    && computer.GroupName.Contains(query, StringComparison.OrdinalIgnoreCase))
+                || computer.Tags.Any(t => t.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
         }).ToList();
 
         var grouped = matching
@@ -213,6 +226,61 @@ public partial class RdpViewModel : ObservableObject
             RdpGroupKey.Normalize(computer.GroupName),
             SelectedGroupFilter.GroupKey,
             StringComparison.OrdinalIgnoreCase);
+    }
+
+    private bool MatchesTagFilter(RdpTargetRowViewModel computer)
+    {
+        var active = TagFilters.Where(t => t.IsSelected).Select(t => t.Name).ToList();
+        if (active.Count == 0)
+            return true;
+
+        return active.Any(tag => computer.HasTag(tag));
+    }
+
+    [RelayCommand]
+    private void ToggleTagFilter(TagFilterItemViewModel? filter)
+    {
+        if (filter is null)
+            return;
+
+        filter.IsSelected = !filter.IsSelected;
+        ApplyFilter();
+    }
+
+    private void RefreshTagFilterOptions()
+    {
+        var previous = TagFilters
+            .Where(t => t.IsSelected)
+            .Select(t => t.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var names = Computers
+            .SelectMany(c => c.Tags)
+            .Select(t => t.Name)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(n => n, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        TagFilters.Clear();
+        int? previousPaletteIndex = null;
+        foreach (var name in names)
+        {
+            var tag = new ResourceTag { Name = name };
+            var brushes = TagBrushFactory.CreateBrushes(tag, previousPaletteIndex);
+            var resolved = ResourceTagPalette.ResolvePaletteIndex(tag, previousPaletteIndex);
+            if (resolved >= 0)
+                previousPaletteIndex = resolved;
+
+            TagFilters.Add(new TagFilterItemViewModel
+            {
+                Name = name,
+                Background = brushes.Background,
+                Foreground = brushes.Foreground,
+                IsSelected = previous.Contains(name)
+            });
+        }
+
+        OnPropertyChanged(nameof(ShowTagFilters));
     }
 
     private void RefreshGroupFilterOptions()
@@ -341,6 +409,7 @@ public partial class RdpViewModel : ObservableObject
         RefreshFilterSegments();
         RefreshViewModeSegments();
         RefreshGroupFilterOptions();
+        RefreshTagFilterOptions();
         RefreshStatistics();
     }
 

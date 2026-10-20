@@ -1,0 +1,20 @@
+---
+description: Run Release build after code changes in this repo
+alwaysApply: true
+---
+
+# Build after changes
+
+After editing any project source (`.cs`, `.xaml`, `.csproj`, `.resx`, etc.) in SecureTunnelManager, **always** run a verification build before finishing the turn:
+
+```powershell
+cd d:\Projects\SshTunnels
+dotnet build SecureTunnelManager.sln -c Release
+```
+
+- If the build fails, fix compile errors and build again.
+- If DLL copy fails because `SecureTunnelManager.exe` is running, report that briefly; the compile step itself should still succeed when possible.
+- Question-only or docs-only turns with no code edits: skip the build.
+- Do not ask the user to rebuild unless they explicitly want to run the app and the binary was locked.
+
+Briefly state build result (success / errors) in the final reply when a build was run.

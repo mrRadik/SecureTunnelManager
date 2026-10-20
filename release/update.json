@@ -1,6 +1,6 @@
 {
-    "version":  "2.2.0",
-    "url":  "https://github.com/mrRadik/SecureTunnelManager/releases/download/v2.2.0/SecureTunnelManager-Setup-2.2.0.msi",
-    "sha256":  "dc99901cf69a021755d6cca69336e279ea7ff66f77c5a97472476e91f6c04ca7",
-    "releaseNotes":  "Secure Tunnel Manager 2.2.0\r\n\r\n\r\n═══════════════════════════════════════\r\nНОВОЕ\r\n═══════════════════════════════════════\r\n\r\n• Контекстное меню туннеля — «Открыть в браузере» (localhost и локальный порт), доступно при активном подключении\r\n• В трее больше нет всплывающих уведомлений Windows — только колокольчик и панель уведомлений в приложении"
+    "version":  "2.3.0",
+    "url":  "https://github.com/mrRadik/SecureTunnelManager/releases/download/v2.3.0/SecureTunnelManager-Setup-2.3.0.msi",
+    "sha256":  "47fe765a0d810338c71daf6e4ee5ea9d87967a07699f8694a4f46ba46882dfe2",
+    "releaseNotes":  "Secure Tunnel Manager 2.3.0\r\n\r\n\r\n═══════════════════════════════════════\r\nНОВОЕ\r\n═══════════════════════════════════════\r\n\r\n• RDP — цветные теги на карточках (Grid и List), редактирование в мастере компьютера\r\n• RDP — отдельная полоса фильтров по тегам; прокрутка тегов колёсиком без полосы прокрутки\r\n• RDP — шире карточки в режиме сетки\r\n• Мастера RDP и туннеля — компактнее поле описания и нижняя панель кнопок"
 }

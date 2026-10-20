@@ -9,6 +9,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -35,7 +36,7 @@
         </Grid>
 
         <!-- Search and filters -->
-        <controls:FilterToolbar Grid.Row="1">
+        <controls:FilterToolbar Grid.Row="1" Margin="0,0,0,8">
             <controls:FilterToolbar.SearchContent>
                 <controls:SearchBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                                     Placeholder="{loc:Loc Rdp.SearchPlaceholder}"/>
@@ -62,8 +63,41 @@
             </controls:FilterToolbar.FilterContent>
         </controls:FilterToolbar>
 
+        <!-- Tag filters -->
+        <Border Grid.Row="2"
+                Style="{DynamicResource StmPageToolbar}"
+                Margin="0,0,0,12"
+                Padding="8,6"
+                Visibility="{Binding ShowTagFilters, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ScrollViewer HorizontalScrollBarVisibility="Hidden"
+                          VerticalScrollBarVisibility="Disabled"
+                          PanningMode="HorizontalOnly"
+                          PreviewMouseWheel="OnTagFilterScrollWheel">
+                <ItemsControl ItemsSource="{Binding TagFilters}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ToggleButton Style="{DynamicResource StmTagFilterChip}"
+                                          Margin="0,0,6,0"
+                                          IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                          Command="{Binding DataContext.ToggleTagFilterCommand, RelativeSource={RelativeSource AncestorType=controls:RdpView}}"
+                                          CommandParameter="{Binding}">
+                                <controls:ResourceTagChip Label="{Binding Name}"
+                                                          TagBackground="{Binding Background}"
+                                                          TagForeground="{Binding Foreground}"/>
+                            </ToggleButton>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
         <!-- Main content -->
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="3">
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           Visibility="{Binding ShowGrid, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <ItemsControl ItemsSource="{Binding FilteredGroups}"

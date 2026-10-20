@@ -13,6 +13,8 @@ public class RdpTarget
     /// <summary>Optional group label for organizing computers on the RDP page.</summary>
     public string? GroupName { get; set; }
 
+    public List<ResourceTag> Tags { get; set; } = new();
+
     public List<JumpHostHop> JumpHosts { get; set; } = new();
 
     public string RdpHost { get; set; } = string.Empty;

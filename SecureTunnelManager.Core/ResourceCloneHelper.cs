@@ -109,6 +109,7 @@ public static class ResourceCloneHelper
             Description = source.Description,
             IconKey = source.IconKey,
             GroupName = source.GroupName,
+            Tags = source.Tags.Select(t => new ResourceTag { Name = t.Name, Color = t.Color }).ToList(),
             RdpHost = source.RdpHost,
             RdpPort = source.RdpPort,
             RdpCredentialId = source.RdpCredentialId,

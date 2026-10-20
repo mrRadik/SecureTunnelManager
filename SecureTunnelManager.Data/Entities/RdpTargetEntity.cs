@@ -7,6 +7,7 @@ public class RdpTargetEntity
     public string Description { get; set; } = string.Empty;
     public string IconKey { get; set; } = string.Empty;
     public string? GroupName { get; set; }
+    public string? TagsJson { get; set; }
 
     public string? JumpHostsJson { get; set; }
 

@@ -34,6 +34,7 @@ public class RdpExportDto
     public string Description { get; set; } = string.Empty;
     public string IconKey { get; set; } = string.Empty;
     public string? GroupName { get; set; }
+    public List<ResourceTag> Tags { get; set; } = new();
     public List<JumpHostHopExportDto> JumpHosts { get; set; } = new();
     public string RdpHost { get; set; } = string.Empty;
     public int RdpPort { get; set; }

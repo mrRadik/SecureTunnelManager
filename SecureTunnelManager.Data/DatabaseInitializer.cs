@@ -18,6 +18,7 @@ public static class DatabaseInitializer
         await EnsureColumnAsync(db, "RdpTargets", "GroupName", "TEXT", cancellationToken).ConfigureAwait(false);
         await EnsureColumnAsync(db, "TunnelProfiles", "IconKey", "TEXT NOT NULL DEFAULT 'tunnel'", cancellationToken).ConfigureAwait(false);
         await EnsureColumnAsync(db, "RdpTargets", "IconKey", "TEXT NOT NULL DEFAULT 'rdp'", cancellationToken).ConfigureAwait(false);
+        await EnsureColumnAsync(db, "RdpTargets", "TagsJson", "TEXT", cancellationToken).ConfigureAwait(false);
         await EnsureJumpHostsTableAsync(db, cancellationToken).ConfigureAwait(false);
         await EnsureColumnAsync(db, "JumpHosts", "PasswordExpiresAt", "TEXT NULL", cancellationToken).ConfigureAwait(false);
     }

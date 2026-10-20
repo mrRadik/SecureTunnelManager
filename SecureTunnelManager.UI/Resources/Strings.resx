@@ -326,6 +326,9 @@ This update includes improvements and bug fixes.</value></data>
   <data name="Editor.Name" xml:space="preserve"><value>Name</value></data>
   <data name="Editor.NamePlaceholder" xml:space="preserve"><value>e.g. Production DB, Office Server</value></data>
   <data name="Editor.DescriptionOptional" xml:space="preserve"><value>Description (optional)</value></data>
+  <data name="Editor.TagsOptional" xml:space="preserve"><value>Tags (optional)</value></data>
+  <data name="Editor.TagsHint" xml:space="preserve"><value>Comma-separated labels shown on cards and used for filtering.</value></data>
+  <data name="Editor.TagsPlaceholder" xml:space="preserve"><value>prod, finance, backup…</value></data>
   <data name="Editor.DescriptionPlaceholder" xml:space="preserve"><value>Add a description or notes...</value></data>
   <data name="Editor.HostAddress" xml:space="preserve"><value>Host address</value></data>
   <data name="Editor.Port" xml:space="preserve"><value>Port</value></data>

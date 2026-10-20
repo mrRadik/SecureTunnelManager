@@ -1,5 +1,7 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using SecureTunnelManager.Core.Models;
+using SecureTunnelManager.UI.Helpers;
 using SecureTunnelManager.UI.Services;
 
 namespace SecureTunnelManager.UI.ViewModels;
@@ -22,6 +24,10 @@ public partial class RdpTargetRowViewModel : ObservableObject
     public int LocalPort { get; set; }
 
     public string PortDisplay => RdpPort.ToString();
+
+    public ObservableCollection<TagDisplayItem> Tags { get; } = new();
+
+    public bool HasTags => Tags.Count > 0;
 
     public string GroupDisplay => string.IsNullOrWhiteSpace(GroupName)
         ? _localization.Get("Rdp.Group.Ungrouped")
@@ -63,6 +69,9 @@ public partial class RdpTargetRowViewModel : ObservableObject
             if (!string.IsNullOrWhiteSpace(Description))
                 lines.Add(Description.Trim());
 
+            if (Tags.Count > 0)
+                lines.Add(string.Join(", ", Tags.Select(t => t.Name)));
+
             lines.Add(RdpHostDisplay);
             lines.Add(StatusText);
 
@@ -75,6 +84,19 @@ public partial class RdpTargetRowViewModel : ObservableObject
             return string.Join(Environment.NewLine, lines);
         }
     }
+
+    public void SetTags(IReadOnlyList<ResourceTag> tags)
+    {
+        Tags.Clear();
+        foreach (var display in TagBrushFactory.CreateDisplayItems(tags))
+            Tags.Add(display);
+
+        OnPropertyChanged(nameof(HasTags));
+        RefreshTileTooltip();
+    }
+
+    public bool HasTag(string tagName) =>
+        Tags.Any(t => string.Equals(t.Name, tagName, StringComparison.OrdinalIgnoreCase));
 
     public void ApplyRuntime(RdpRuntimeState state)
     {

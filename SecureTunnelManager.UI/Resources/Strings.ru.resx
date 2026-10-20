@@ -326,6 +326,9 @@
   <data name="Editor.Name" xml:space="preserve"><value>Имя</value></data>
   <data name="Editor.NamePlaceholder" xml:space="preserve"><value>Например, рабочая БД или офисный сервер</value></data>
   <data name="Editor.DescriptionOptional" xml:space="preserve"><value>Описание (необязательно)</value></data>
+  <data name="Editor.TagsOptional" xml:space="preserve"><value>Теги (необязательно)</value></data>
+  <data name="Editor.TagsHint" xml:space="preserve"><value>Через запятую — отображаются на карточках и в фильтрах.</value></data>
+  <data name="Editor.TagsPlaceholder" xml:space="preserve"><value>prod, finance, backup…</value></data>
   <data name="Editor.DescriptionPlaceholder" xml:space="preserve"><value>Добавьте описание или заметки...</value></data>
   <data name="Editor.HostAddress" xml:space="preserve"><value>Адрес хоста</value></data>
   <data name="Editor.Port" xml:space="preserve"><value>Порт</value></data>

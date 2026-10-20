@@ -65,6 +65,7 @@ internal static class EntityMapper
         Description = entity.Description,
         IconKey = entity.IconKey,
         GroupName = entity.GroupName,
+        Tags = TagSerialization.Deserialize(entity.TagsJson),
         JumpHosts = JumpHostSerialization.Deserialize(entity.JumpHostsJson),
         RdpHost = entity.RdpHost,
         RdpPort = entity.RdpPort,
@@ -82,6 +83,7 @@ internal static class EntityMapper
         Description = target.Description,
         IconKey = target.IconKey,
         GroupName = target.GroupName,
+        TagsJson = TagSerialization.Serialize(target.Tags),
         JumpHostsJson = target.JumpHosts.Count > 0 ? JumpHostSerialization.Serialize(target.JumpHosts) : null,
         RdpHost = target.RdpHost,
         RdpPort = target.RdpPort,
@@ -98,6 +100,7 @@ internal static class EntityMapper
         entity.Description = target.Description;
         entity.IconKey = target.IconKey;
         entity.GroupName = target.GroupName;
+        entity.TagsJson = TagSerialization.Serialize(target.Tags);
         entity.JumpHostsJson = target.JumpHosts.Count > 0 ? JumpHostSerialization.Serialize(target.JumpHosts) : null;
         entity.RdpHost = target.RdpHost;
         entity.RdpPort = target.RdpPort;
@@ -293,6 +296,7 @@ internal static class EntityMapper
         Description = target.Description,
         IconKey = target.IconKey,
         GroupName = target.GroupName,
+        Tags = target.Tags.Select(t => new ResourceTag { Name = t.Name, Color = t.Color }).ToList(),
         JumpHosts = target.JumpHosts.Select(h => new JumpHostHopExportDto
         {
             Host = h.Host,
@@ -315,6 +319,8 @@ internal static class EntityMapper
             Description = dto.Description,
             IconKey = dto.IconKey,
             GroupName = dto.GroupName,
+            Tags = dto.Tags?.Select(t => new ResourceTag { Name = t.Name, Color = t.Color }).ToList()
+                ?? new List<ResourceTag>(),
             RdpHost = dto.RdpHost,
             RdpPort = dto.RdpPort,
             LocalPort = dto.LocalPort,

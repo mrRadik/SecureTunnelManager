@@ -313,6 +313,9 @@
   <data name="Notification.RdpDuplicated" xml:space="preserve"><value>Компьютер скопирован: {0}</value></data>
   <data name="Notification.DuplicateFailed" xml:space="preserve"><value>Не удалось скопировать: {0}</value></data>
   <data name="Notification.OpenTerminalFailed" xml:space="preserve"><value>Не удалось открыть терминал: {0}</value></data>
+  <data name="Banner.JumpHostPasswordUrgentSingle" xml:space="preserve"><value>Пароль jump host «{0}» истекает {1} — обновите учётные данные, иначе подключения перестанут работать.</value></data>
+  <data name="Banner.JumpHostPasswordUrgentMultiple" xml:space="preserve"><value>У {0} jump host истекает пароль в течение суток — обновите учётные данные.</value></data>
+  <data name="Banner.JumpHostPasswordUrgentAction" xml:space="preserve"><value>Открыть</value></data>
   <data name="Notification.JumpHostPasswordExpiring" xml:space="preserve"><value>Скоро истекает пароль jump host ({0}): {1}</value></data>
   <data name="Notification.EditJumpHost" xml:space="preserve"><value>Открыть</value></data>
   <data name="Notification.Time.JustNow" xml:space="preserve"><value>Только что</value></data>

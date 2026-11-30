@@ -33,6 +33,9 @@ public partial class AppStatusBar : System.Windows.Controls.UserControl
     public static readonly DependencyProperty NotificationCenterProperty =
         DependencyProperty.Register(nameof(NotificationCenter), typeof(NotificationCenterViewModel), typeof(AppStatusBar), new PropertyMetadata(null));
 
+    public static readonly DependencyProperty UrgentPasswordBannerProperty =
+        DependencyProperty.Register(nameof(UrgentPasswordBanner), typeof(JumpHostPasswordUrgentBannerViewModel), typeof(AppStatusBar), new PropertyMetadata(null));
+
     public AppStatusBar()
     {
         InitializeComponent();
@@ -88,6 +91,12 @@ public partial class AppStatusBar : System.Windows.Controls.UserControl
     {
         get => (NotificationCenterViewModel?)GetValue(NotificationCenterProperty);
         set => SetValue(NotificationCenterProperty, value);
+    }
+
+    public JumpHostPasswordUrgentBannerViewModel? UrgentPasswordBanner
+    {
+        get => (JumpHostPasswordUrgentBannerViewModel?)GetValue(UrgentPasswordBannerProperty);
+        set => SetValue(UrgentPasswordBannerProperty, value);
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)

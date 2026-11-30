@@ -64,6 +64,7 @@ public partial class App : System.Windows.Application
                 services.AddSingleton<WhatsNewService>();
                 services.AddSingleton<TrayIconService>();
                 services.AddSingleton<JumpHostPasswordExpiryNotifier>();
+                services.AddSingleton<JumpHostPasswordUrgentBannerViewModel>();
                 services.AddHostedService<Hosting.UpdateCheckHostedService>();
                 services.AddHostedService<Hosting.JumpHostPasswordExpiryNotificationHostedService>();
                 services.AddSingleton<MainViewModel>();
@@ -127,6 +128,9 @@ public partial class App : System.Windows.Application
 
         if (MainWindow.DataContext is MainViewModel vm)
             await vm.LoadCommand.ExecuteAsync(null).ConfigureAwait(true);
+
+        if (Services.GetService<JumpHostPasswordUrgentBannerViewModel>() is { } urgentBanner)
+            await urgentBanner.RefreshAsync().ConfigureAwait(true);
 
         _singleInstance.StartActivationListener(ShowMainWindow);
 

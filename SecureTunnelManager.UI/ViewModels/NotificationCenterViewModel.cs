@@ -272,7 +272,7 @@ public partial class NotificationCenterViewModel : ObservableObject
     private async Task ShowToastAsync(AppNotification notification)
     {
         var settings = await _settingsService.GetSettingsAsync().ConfigureAwait(true);
-        if (!settings.ShowNotificationPopups)
+        if (!settings.ShowNotificationPopups && !notification.ForcePopup)
         {
             HideToast();
             return;

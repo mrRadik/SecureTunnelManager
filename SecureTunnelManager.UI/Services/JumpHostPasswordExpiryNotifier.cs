@@ -57,7 +57,8 @@ public sealed class JumpHostPasswordExpiryNotifier
                 MessageArgs = [jumpHost.Name, expiresText],
                 ActionKind = NotificationActionKind.EditJumpHost,
                 ResourceId = jumpHost.Id,
-                ActionLabelKey = "Notification.EditJumpHost"
+                ActionLabelKey = "Notification.EditJumpHost",
+                ForcePopup = true
             });
             notified++;
         }

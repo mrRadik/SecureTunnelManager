@@ -5,7 +5,15 @@
              xmlns:controls="clr-namespace:SecureTunnelManager.UI.Views.Controls">
 
     <Grid>
-    <Border Style="{DynamicResource StmStatusBar}">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <controls:JumpHostPasswordUrgentBanner Grid.Row="0"
+                                           DataContext="{Binding UrgentPasswordBanner, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+
+    <Border Grid.Row="1" Style="{DynamicResource StmStatusBar}">
         <Grid VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>

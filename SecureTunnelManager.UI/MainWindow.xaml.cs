@@ -1,4 +1,6 @@
-﻿using SecureTunnelManager.UI.Windows;
+﻿using Microsoft.Extensions.DependencyInjection;
+using SecureTunnelManager.UI.ViewModels;
+using SecureTunnelManager.UI.Windows;
 
 namespace SecureTunnelManager.UI;
 
@@ -7,6 +9,15 @@ public partial class MainWindow : StmChromeWindow
     public MainWindow()
     {
         InitializeComponent();
+        Activated += (_, _) => TryRefreshUrgentPasswordBanner();
+    }
+
+    private static void TryRefreshUrgentPasswordBanner()
+    {
+        if (System.Windows.Application.Current is not App)
+            return;
+
+        _ = App.Services.GetService<JumpHostPasswordUrgentBannerViewModel>()?.RefreshAsync();
     }
 
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)

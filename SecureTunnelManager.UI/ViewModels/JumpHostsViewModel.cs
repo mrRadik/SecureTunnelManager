@@ -41,16 +41,20 @@ public partial class JumpHostsViewModel : ObservableObject
     private readonly IJumpHostPasswordExpiryService _passwordExpiryService;
     private readonly IDialogService _dialogService;
     private readonly ILocalizationService _localization;
+    private readonly JumpHostPasswordUrgentBannerViewModel _urgentBanner;
+
     public JumpHostsViewModel(
         IJumpHostService jumpHostService,
         IJumpHostPasswordExpiryService passwordExpiryService,
         IDialogService dialogService,
-        ILocalizationService localization)
+        ILocalizationService localization,
+        JumpHostPasswordUrgentBannerViewModel urgentBanner)
     {
         _jumpHostService = jumpHostService;
         _passwordExpiryService = passwordExpiryService;
         _dialogService = dialogService;
         _localization = localization;
+        _urgentBanner = urgentBanner;
         _localization.LanguageChanged += (_, _) => _ = LoadAsync();
         _passwordExpiryService.PasswordExpiresAtUpdated += OnPasswordExpiresAtUpdated;
     }
@@ -90,6 +94,7 @@ public partial class JumpHostsViewModel : ObservableObject
             IsLoading = false;
             OnPropertyChanged(nameof(HasItems));
             OnPropertyChanged(nameof(ShowEmptyState));
+            _ = _urgentBanner.RefreshAsync();
         }
     }
 

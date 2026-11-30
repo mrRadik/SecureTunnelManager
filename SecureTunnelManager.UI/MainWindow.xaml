@@ -75,6 +75,7 @@
         </Grid>
 
         <controls:AppStatusBar Grid.Row="2"
+                               UrgentPasswordBanner="{Binding UrgentPasswordBanner}"
                                NotificationCenter="{Binding Notifications}"
                                VaultStatusText="{Binding VaultStatusText}"
                                IsVaultUnlocked="{Binding IsVaultUnlocked}"

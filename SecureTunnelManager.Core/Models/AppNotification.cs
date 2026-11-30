@@ -43,4 +43,7 @@ public sealed class AppNotification
     public int? ResourceId { get; init; }
 
     public string? ActionLabelKey { get; init; }
+
+    /// <summary>Show in-app toast even when <see cref="AppSettings.ShowNotificationPopups"/> is off.</summary>
+    public bool ForcePopup { get; init; }
 }

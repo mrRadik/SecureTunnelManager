@@ -65,6 +65,8 @@ public partial class MainViewModel : ObservableObject
 
     public NotificationCenterViewModel Notifications { get; }
 
+    public JumpHostPasswordUrgentBannerViewModel UrgentPasswordBanner { get; }
+
 
 
     public MainViewModel(
@@ -95,7 +97,9 @@ public partial class MainViewModel : ObservableObject
 
         ShareViewModel share,
 
-        JumpHostsViewModel jumpHosts)
+        JumpHostsViewModel jumpHosts,
+
+        JumpHostPasswordUrgentBannerViewModel urgentPasswordBanner)
 
     {
 
@@ -126,6 +130,8 @@ public partial class MainViewModel : ObservableObject
         Share = share;
 
         JumpHosts = jumpHosts;
+
+        UrgentPasswordBanner = urgentPasswordBanner;
 
 
 

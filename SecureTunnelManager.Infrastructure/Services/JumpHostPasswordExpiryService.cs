@@ -70,7 +70,13 @@ public sealed class JumpHostPasswordExpiryService : IJumpHostPasswordExpiryServi
         }
     }
 
-    public bool IsExpiringSoon(JumpHost jumpHost, int days = IJumpHostPasswordExpiryService.WarningDays)
+    public bool IsExpiringSoon(JumpHost jumpHost, int days = IJumpHostPasswordExpiryService.WarningDays) =>
+        IsWithinDays(jumpHost, days);
+
+    public bool IsExpiringUrgently(JumpHost jumpHost, int days = IJumpHostPasswordExpiryService.UrgentDays) =>
+        IsWithinDays(jumpHost, days);
+
+    private static bool IsWithinDays(JumpHost jumpHost, int days)
     {
         if (jumpHost.PasswordExpiresAt is not DateTime expiresAt || expiresAt == JumpHostPasswordExpiry.NeverExpires)
             return false;

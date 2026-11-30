@@ -313,6 +313,9 @@ This update includes improvements and bug fixes.</value></data>
   <data name="Notification.RdpDuplicated" xml:space="preserve"><value>Computer copied: {0}</value></data>
   <data name="Notification.DuplicateFailed" xml:space="preserve"><value>Copy failed: {0}</value></data>
   <data name="Notification.OpenTerminalFailed" xml:space="preserve"><value>Failed to open terminal: {0}</value></data>
+  <data name="Banner.JumpHostPasswordUrgentSingle" xml:space="preserve"><value>Jump host «{0}» password expires on {1} — update the credential before connections fail.</value></data>
+  <data name="Banner.JumpHostPasswordUrgentMultiple" xml:space="preserve"><value>{0} jump hosts have a password expiring within a day — update credentials before connections fail.</value></data>
+  <data name="Banner.JumpHostPasswordUrgentAction" xml:space="preserve"><value>Open</value></data>
   <data name="Notification.JumpHostPasswordExpiring" xml:space="preserve"><value>Jump host password expires soon ({0}): {1}</value></data>
   <data name="Notification.EditJumpHost" xml:space="preserve"><value>View</value></data>
   <data name="Notification.Time.JustNow" xml:space="preserve"><value>Just now</value></data>

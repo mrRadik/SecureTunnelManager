@@ -1,14 +1,17 @@
 ﻿using System.IO;
 using System.Windows;
+using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using SecureTunnelManager.Core;
 using SecureTunnelManager.Core.Services;
 using SecureTunnelManager.Data;
 using SecureTunnelManager.Infrastructure;
+using SecureTunnelManager.Infrastructure.Logging;
 using SecureTunnelManager.Infrastructure.Services;
 using SecureTunnelManager.UI.Services;
 using SecureTunnelManager.UI.ViewModels;
+using Serilog;
 
 namespace SecureTunnelManager.UI;
 
@@ -25,6 +28,15 @@ public partial class App : System.Windows.Application
 
     protected override async void OnStartup(StartupEventArgs e)
     {
+        var appData = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "SecureTunnelManager");
+        Directory.CreateDirectory(appData);
+        var dbPath = Path.Combine(appData, "secure-tunnel-manager.db");
+        var logDir = Path.Combine(appData, "logs");
+        SerilogConfiguration.ConfigureSerilog(logDir);
+        AttachCrashLogging();
+
         _singleInstance = new SingleInstanceManager();
         if (!_singleInstance.IsFirstInstance)
         {
@@ -41,15 +53,6 @@ public partial class App : System.Windows.Application
         System.Diagnostics.Debug.Assert(ResourceTagPalette.SelfCheck());
 #endif
 
-        var appData = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "SecureTunnelManager");
-
-        Directory.CreateDirectory(appData);
-
-        var dbPath = Path.Combine(appData, "secure-tunnel-manager.db");
-        var logDir = Path.Combine(appData, "logs");
-
         _host = Host.CreateDefaultBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
             .ConfigureServices(services =>
@@ -64,6 +67,7 @@ public partial class App : System.Windows.Application
                 services.AddSingleton<WhatsNewService>();
                 services.AddSingleton<TrayIconService>();
                 services.AddSingleton<JumpHostPasswordExpiryNotifier>();
+                services.AddSingleton<JumpHostPasswordUrgentBannerViewModel>();
                 services.AddHostedService<Hosting.UpdateCheckHostedService>();
                 services.AddHostedService<Hosting.JumpHostPasswordExpiryNotificationHostedService>();
                 services.AddSingleton<MainViewModel>();
@@ -128,6 +132,9 @@ public partial class App : System.Windows.Application
         if (MainWindow.DataContext is MainViewModel vm)
             await vm.LoadCommand.ExecuteAsync(null).ConfigureAwait(true);
 
+        if (Services.GetService<JumpHostPasswordUrgentBannerViewModel>() is { } urgentBanner)
+            await urgentBanner.RefreshAsync().ConfigureAwait(true);
+
         _singleInstance.StartActivationListener(ShowMainWindow);
 
         var whatsNew = Services.GetRequiredService<WhatsNewService>();
@@ -135,6 +142,45 @@ public partial class App : System.Windows.Application
 
         if (appSettings.CheckForUpdatesOnStartup)
             _ = CheckForUpdatesOnStartupAsync();
+    }
+
+    private void AttachCrashLogging()
+    {
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            if (args.ExceptionObject is Exception ex)
+                Log.Fatal(ex, "Unhandled domain exception");
+            else
+                Log.Fatal("Unhandled domain exception: {Object}", args.ExceptionObject);
+            Log.CloseAndFlush();
+        };
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            Log.Fatal(args.Exception, "Unobserved task exception");
+            args.SetObserved();
+        };
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs args)
+    {
+        Log.Fatal(args.Exception, "Unhandled dispatcher exception");
+        Log.CloseAndFlush();
+        args.Handled = true;
+        try
+        {
+            System.Windows.MessageBox.Show(
+                args.Exception.Message,
+                "Secure Tunnel Manager",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+        catch
+        {
+            // ponytail: last-chance UI; if MessageBox itself fails we still shut down
+        }
+
+        ShutdownApplication();
     }
 
     private async Task CheckForUpdatesOnStartupAsync()
@@ -170,8 +216,8 @@ public partial class App : System.Windows.Application
     {
         try
         {
-            var tunnelManager = Services.GetRequiredService<ITunnelManagerService>();
-            await tunnelManager.StopAllAsync().ConfigureAwait(false);
+            if (_host?.Services.GetService(typeof(ITunnelManagerService)) is ITunnelManagerService tunnelManager)
+                await tunnelManager.StopAllAsync().ConfigureAwait(false);
         }
         catch
         {
@@ -179,7 +225,7 @@ public partial class App : System.Windows.Application
         }
 
         _tray?.Dispose();
-        if (Services.GetService(typeof(IThemeService)) is IDisposable themeService)
+        if (_host?.Services.GetService(typeof(IThemeService)) is IDisposable themeService)
             themeService.Dispose();
         _singleInstance?.Dispose();
         _singleInstance = null;
@@ -190,6 +236,7 @@ public partial class App : System.Windows.Application
             _host.Dispose();
         }
 
+        Log.CloseAndFlush();
         base.OnExit(e);
     }
 }
